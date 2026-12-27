@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>DROP SHOP | Loja Digital</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090909;color:white;font-family:Arial,sans-serif}
+header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:#ff168c}
+header a{color:white;text-decoration:none;font-size:13px}
+.hero{padding:65px 7%;background:linear-gradient(110deg,#180916,#090909 70%);text-align:center}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero h1 span{color:#ff168c}
+.hero p{color:#bbb;line-height:1.6}
+.hero button,.buy{background:#ff168c;color:white;border:0;padding:13px 22px;border-radius:7px;font-weight:bold;margin-top:22px}
+section{padding:35px 5%}
+h2{font-size:22px;margin-bottom:20px}
+h2 span{color:#ff168c}
+.search{width:100%;padding:14px;background:#171717;border:1px solid #333;border-radius:8px;color:white;margin-bottom:25px}
+.categories,.products{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.category,.product{background:#151515;border:1px solid #292929;border-radius:10px;padding:18px}
+.category{text-align:center;color:#ff168c;font-weight:bold}
+.product h3{font-size:16px;margin:10px 0}
+.product p{color:#aaa;font-size:13px}
+.price{color:#ff168c;font-weight:bold;margin-top:13px}
+.buy{width:100%;margin-top:12px;cursor:pointer}
+footer{text-align:center;padding:30px;color:#888;border-top:1px solid #292929;font-size:13px}
+@media(min-width:700px){.categories,.products{grid-template-columns:repeat(4,1fr)}.hero h1{font-size:55px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">DROP <span>SHOP</span></div>
+<a href="#produtos">VER PRODUTOS ↓</a>
+</header>
+
+<div class="hero">
+<h1>O TEU MUNDO <span>GAMING</span></h1>
+<p>Recargas, produtos digitais e muito mais.<br>
+Tudo num só lugar!</p>
+<button onclick="document.getElementById('produtos').scrollIntoView()">EXPLORAR LOJA</button>
+</div>
+
+<section>
+<h2>NOSSAS <span>CATEGORIAS</span></h2>
+<div class="categories">
+<div class="category">🔥 FREE FIRE</div>
+<div class="category">🎮 ROBLOX</div>
+<div class="category">⚡ BLOOD STRIKE</div>
+<div class="category">🎁 GIFT CARDS</div>
+<div class="category">👾 CONTAS GAMING</div>
+<div class="category">🕹️ PLAYSTATION</div>
+</div>
+</section>
+
+<section id="produtos">
+<h2>EXPLORA A <span>LOJA</span></h2>
+<input class="search" id="search" placeholder="Pesquisar produtos..." oninput="filtrar()">
+<div class="products" id="lista">
+<div class="product"><h3>Diamantes Free Fire</h3><p>Recargas para Free Fire</p><div class="price">Preço a consultar</div><button class="buy" onclick="contactar()">CONSULTAR</button></div>
+<div class="product"><h3>Contas Free Fire</h3><p>Contas gaming disponíveis</p><div class="price">Preço a consultar</div><button class="buy" onclick="contactar()">CONSULTAR</button></div>
+<div class="product"><h3>Roblox Robux</h3><p>Produtos Roblox</p><div class="price">Preço a consultar</div><button class="buy" onclick="contactar()">CONSULTAR</button></div>
+<div class="product"><h3>Blood Strike</h3><p>Recargas para o jogo</p><div class="price">Preço a consultar</div><button class="buy" onclick="contactar()">CONSULTAR</button></div>
+<div class="product"><h3>Gift Cards</h3><p>Cartões digitais</p><div class="price">Preço a consultar</div><button class="buy" onclick="contactar()">CONSULTAR</button></div>
+<div class="product"><h3>PlayStation</h3><p>Cartões e produtos digitais</p><div class="price">Preço a consultar</div><button class="buy" onclick="contactar()">CONSULTAR</button></div>
+</div>
+</section>
+
+<footer>
+<strong>DROP <span style="color:#ff168c">SHOP</span></strong>
+<p>O teu destino para produtos digitais.</p>
+<p>© 2026 DROP SHOP. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+function filtrar(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.product').forEach(p=>{
+p.style.display=p.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+function contactar(){
+alert('Em breve: sistema de encomendas DROP SHOP!');
+}
+</script>
+</body>
+</html>
+HTML
