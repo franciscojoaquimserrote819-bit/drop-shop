@@ -1,323 +1,357 @@
-<!DOCTYPE html>  <html lang="pt">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1.0">  
-<title>DROP SHOP | Gaming Store</title>  
-<meta name="theme-color" content="#080808">  <style>  
-:root {  
-  --pink:#ff168d;  
-  --bg:#080808;  
-  --card:#151515;  
-  --white:#fff;  
-  --muted:#aaa;  
-}  
-*{box-sizing:border-box}  
-body{  
-  margin:0;  
-  font-family:Arial,sans-serif;  
-  background:var(--bg);  
-  color:var(--white);  
-}  
-header{  
-  display:flex;  
-  justify-content:space-between;  
-  align-items:center;  
-  padding:18px 5%;  
-  border-bottom:1px solid #292929;  
-  position:sticky;  
-  top:0;  
-  background:#080808;  
-  z-index:5;  
-}  
-.logo{font-size:24px;font-weight:900}  
-.logo span{color:var(--pink)}  
-button{  
-  background:var(--pink);  
-  color:white;  
-  border:0;  
-  padding:11px 16px;  
-  border-radius:8px;  
-  font-weight:bold;  
-  cursor:pointer;  
-}  
-.hero{  
-  padding:55px 6%;  
-  background:linear-gradient(110deg,#180817,#080808 75%);  
-}  
-.hero h1{font-size:36px;margin:0 0 12px}  
-.hero h1 span{color:var(--pink)}  
-.hero p{color:#ccc;line-height:1.5}  
-.section{padding:25px 5%}  
-.search{  
-  width:100%;  
-  padding:14px;  
-  background:#171717;  
-  border:1px solid #333;  
-  border-radius:9px;  
-  color:white;  
-  margin:10px 0 18px;  
-}  
-.categories{  
-  display:flex;  
-  gap:9px;  
-  overflow-x:auto;  
-  padding-bottom:12px;  
-}  
-.categories button{  
-  white-space:nowrap;  
-  background:#222;  
-}  
-.categories button.active{background:var(--pink)}  
-.products{  
-  display:grid;  
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));  
-  gap:13px;  
-}  
-.product{  
-  background:var(--card);  
-  border:1px solid #292929;  
-  border-radius:12px;  
-  overflow:hidden;  
-}  
-.product img,.product video{  
-  width:100%;  
-  height:145px;  
-  object-fit:cover;  
-  background:#202020;  
-}  
-.product-info{padding:12px}  
-.product h3{font-size:15px;margin:0 0 8px}  
-.product p{font-size:12px;color:var(--muted)}  
-.price{color:var(--pink);font-weight:bold}  
-.product button{width:100%;margin-top:8px}  
-.empty{color:#aaa;text-align:center;padding:30px}  
-footer{  
-  border-top:1px solid #292929;  
-  padding:25px;  
-  text-align:center;  
-  color:#888;  
-  font-size:12px;  
-}  
-.modal{  
-  display:none;  
-  position:fixed;  
-  inset:0;  
-  background:#000d;  
-  z-index:10;  
-  justify-content:center;  
-  align-items:center;  
-  padding:20px;  
-}  
-.modal-box{  
-  width:100%;  
-  max-width:380px;  
-  background:#171717;  
-  border:1px solid #333;  
-  padding:22px;  
-  border-radius:13px;  
-}  
-.modal-box input{  
-  width:100%;  
-  padding:13px;  
-  margin:8px 0;  
-  background:#080808;  
-  color:white;  
-  border:1px solid #444;  
-  border-radius:7px;  
-}  
-.modal-box button{width:100%;margin-top:9px}  
-.close{background:#333}  
-.status{font-size:13px;color:#bbb;min-height:20px}  
-@media(min-width:700px){  
- .hero h1{font-size:50px}  
- .product img,.product video{height:190px}  
-}  
-</style>  </head>  <body>  <header>  
-  <div class="logo">DROP <span>SHOP</span></div>  
-  <button onclick="openLogin()">Minha conta</button>  
-</header>  <section class="hero">  
-  <h1>TUDO PARA O TEU <span>GAMING</span></h1>  
-  <p>Recargas, produtos digitais e muito mais.<br>  
-  Bem-vindo à DROP SHOP!</p>  
-  <button onclick="document.getElementById('loja').scrollIntoView()">Explorar loja</button>  
-</section>  <main class="section" id="loja">  
-  <h2>Os nossos produtos</h2>  <input class="search" id="search"  
-placeholder="Pesquisar produtos..."  
-oninput="renderProducts()">
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DROP SHOP | Gaming Store</title>
+<meta name="theme-color" content="#080808">
 
-  <div class="categories" id="categories">  
-    <button class="active" onclick="setCategory('Todos',this)">Todos</button>  
-    <button onclick="setCategory('Free Fire',this)">Free Fire</button>  
-    <button onclick="setCategory('Roblox',this)">Roblox</button>  
-    <button onclick="setCategory('Blood Strike',this)">Blood Strike</button>  
-    <button onclick="setCategory('Gift Cards',this)">Gift Cards</button>  
-    <button onclick="setCategory('Contas Gaming',this)">Contas Gaming</button>  
-    <button onclick="setCategory('PlayStation',this)">PlayStation</button>  
-  </div>    <div class="products" id="products">  
-    <div class="empty">A carregar produtos...</div>  
-  </div>  
-</main>  <footer>  
-  DROP SHOP © 2026 — Todos os direitos reservados.  
-</footer>  <div class="modal" id="loginModal">  
- <div class="modal-box">  
-  <h2>Minha conta</h2>  
-  <input id="email" type="email" placeholder="O teu email">  
-  <input id="password" type="password" placeholder="A tua palavra-passe">  
-  <button onclick="signIn()">Entrar</button>  
-  <button onclick="signUp()">Criar conta</button>  
-  <button class="close" onclick="closeLogin()">Fechar</button>  
-  <p class="status" id="authStatus"></p>  
- </div>  
-</div>  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  <script>  
-// CONFIGURAÇÃO DO SUPABASE  
-const SUPABASE_URL = "https://otrhcivvbqvqalovxqbg.supabase.co";  
-  
-// Substitui o texto abaixo pela tua chave publicável.  
-const SUPABASE_KEY = "sb_publishable_27_ZE8n43pfKIYWRNkceOQ_0-TSz2ia";  
-  
-const db = window.supabase.createClient(  
-  SUPABASE_URL,  
-  SUPABASE_KEY  
-);  
-  
-let allProducts = [];  
-let selectedCategory = "Todos";  
-  
-async function loadProducts(){  
-  const container = document.getElementById("products");  
-  container.innerHTML = '<div class="empty">A carregar...</div>';  
-  
-  const {data,error} = await db  
-    .from("products")  
-    .select("id,name,description,category,price,image_url,video_url")  
-    .eq("is_active",true)  
-    .order("created_at",{ascending:false});  
-  
-  if(error){  
-    container.innerHTML =  
-      '<div class="empty">Não foi possível carregar os produtos. Verifica a ligação ao Supabase e as políticas RLS.</div>';  
-    console.error(error);  
-    return;  
-  }  
-  
-  allProducts = data || [];  
-  renderProducts();  
-}  
-  
-function renderProducts(){  
-  const container = document.getElementById("products");  
-  const search = document.getElementById("search").value.toLowerCase();  
-  
-  const filtered = allProducts.filter(p=>{  
-    const matchesCategory =  
-      selectedCategory === "Todos" ||  
-      (p.category || "").toLowerCase() === selectedCategory.toLowerCase();  
-  
-    const matchesSearch =  
-      (p.name || "").toLowerCase().includes(search) ||  
-      (p.category || "").toLowerCase().includes(search);  
-  
-    return matchesCategory && matchesSearch;  
-  });  
-  
-  if(!filtered.length){  
-    container.innerHTML =  
-      '<div class="empty">Nenhum produto encontrado.</div>';  
-    return;  
-  }  
-  
-  container.innerHTML = filtered.map(p=>{  
-    const media = p.video_url  
-      ? `<video src="${safeUrl(p.video_url)}" controls preload="none"></video>`  
-      : p.image_url  
-        ? `<img src="${safeUrl(p.image_url)}" loading="lazy" alt="">`  
-        : `<div class="empty">DROP SHOP</div>`;  
-  
-    const price = Number(p.price) > 0  
-      ? Number(p.price).toLocaleString("pt-PT") + " Kz"  
-      : "Preço a consultar";  
-  
-    return `  
-      <article class="product">  
-        ${media}  
-        <div class="product-info">  
-          <h3>${escapeHTML(p.name)}</h3>  
-          <p>${escapeHTML(p.category)}</p>  
-          <p>${escapeHTML(p.description || "")}</p>  
-          <div class="price">${price}</div>  
-          <button onclick="contactProduct('${escapeJS(p.name)}')">  
-            Consultar produto  
-          </button>  
-        </div>  
-      </article>  
-    `;  
-  }).join("");  
-}  
-  
-function setCategory(category,button){  
-  selectedCategory = category;  
-  document.querySelectorAll(".categories button")  
-    .forEach(b=>b.classList.remove("active"));  
-  button.classList.add("active");  
-  renderProducts();  
-}  
-  
-function safeUrl(url){  
-  try{  
-    const parsed = new URL(url);  
-    return ["https:","http:"].includes(parsed.protocol)  
-      ? escapeHTML(url) : "";  
-  }catch{return "";}  
-}  
-  
-function escapeHTML(value){  
-  return String(value).replace(/[&<>"']/g,c=>({  
-    "&":"&amp;","<":"&lt;",">":"&gt;",  
-    '"':"&quot;","'":"&#39;"  
-  })[c]);  
-}  
-  
-function escapeJS(value){  
-  return String(value).replace(/\\/g,"\\\\")  
-    .replace(/'/g,"\\'")  
-    .replace(/[\r\n]/g," ");  
-}  
-  
-function contactProduct(name){  
-  const message = "Olá! Tenho interesse no produto: " + name;  
-  const url = "https://wa.me/?text=" + encodeURIComponent(message);  
-  window.open(url,"_blank");  
-}  
-  
-function openLogin(){  
-  document.getElementById("loginModal").style.display="flex";  
-}  
-function closeLogin(){  
-  document.getElementById("loginModal").style.display="none";  
-}  
-  
-async function signUp(){  
-  const email = document.getElementById("email").value.trim();  
-  const password = document.getElementById("password").value;  
-  const status = document.getElementById("authStatus");  
-  
-  const {error} = await db.auth.signUp({email,password});  
-  status.textContent = error ? error.message :  
-    "Conta criada! Verifica o teu email, se for solicitado.";  
-}  
-  
-async function signIn(){  
-  const email = document.getElementById("email").value.trim();  
-  const password = document.getElementById("password").value;  
-  const status = document.getElementById("authStatus");  
-  
-  const {error} = await db.auth.signInWithPassword({  
-    email,password  
-  });  
-  
-  status.textContent = error ? error.message : "Sessão iniciada!";  
-}  
-  
-loadProducts();  
-</script>  </body>  
-</html>  
+<style>
+:root {
+  --pink:#ff168d;
+  --bg:#080808;
+  --card:#151515;
+  --white:#fff;
+  --muted:#aaa;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--white);
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 5%;
+  border-bottom:1px solid #292929;
+  position:sticky;
+  top:0;
+  background:#080808;
+  z-index:5;
+}
+.logo{font-size:24px;font-weight:900}
+.logo span{color:var(--pink)}
+button{
+  background:var(--pink);
+  color:white;
+  border:0;
+  padding:11px 16px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.hero{
+  padding:55px 6%;
+  background:linear-gradient(110deg,#180817,#080808 75%);
+}
+.hero h1{font-size:36px;margin:0 0 12px}
+.hero h1 span{color:var(--pink)}
+.hero p{color:#ccc;line-height:1.5}
+.section{padding:25px 5%}
+.search{
+  width:100%;
+  padding:14px;
+  background:#171717;
+  border:1px solid #333;
+  border-radius:9px;
+  color:white;
+  margin:10px 0 18px;
+}
+.categories{
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding-bottom:12px;
+}
+.categories button{
+  white-space:nowrap;
+  background:#222;
+}
+.categories button.active{background:var(--pink)}
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:13px;
+}
+.product{
+  background:var(--card);
+  border:1px solid #292929;
+  border-radius:12px;
+  overflow:hidden;
+}
+.product img,.product video{
+  width:100%;
+  height:145px;
+  object-fit:cover;
+  background:#202020;
+}
+.product-info{padding:12px}
+.product h3{font-size:15px;margin:0 0 8px}
+.product p{font-size:12px;color:var(--muted)}
+.price{color:var(--pink);font-weight:bold}
+.product button{width:100%;margin-top:8px}
+.empty{color:#aaa;text-align:center;padding:30px}
+footer{
+  border-top:1px solid #292929;
+  padding:25px;
+  text-align:center;
+  color:#888;
+  font-size:12px;
+}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000d;
+  z-index:10;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.modal-box{
+  width:100%;
+  max-width:380px;
+  background:#171717;
+  border:1px solid #333;
+  padding:22px;
+  border-radius:13px;
+}
+.modal-box input{
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  background:#080808;
+  color:white;
+  border:1px solid #444;
+  border-radius:7px;
+}
+.modal-box button{width:100%;margin-top:9px}
+.close{background:#333}
+.status{font-size:13px;color:#bbb;min-height:20px}
+@media(min-width:700px){
+ .hero h1{font-size:50px}
+ .product img,.product video{height:190px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">DROP <span>SHOP</span></div>
+  <button onclick="openLogin()">Minha conta</button>
+</header>
+
+<section class="hero">
+  <h1>TUDO PARA O TEU <span>GAMING</span></h1>
+  <p>Recargas, produtos digitais e muito mais.<br>
+  Bem-vindo à DROP SHOP!</p>
+  <button onclick="document.getElementById('loja').scrollIntoView()">Explorar loja</button>
+</section>
+
+<main class="section" id="loja">
+  <h2>Os nossos produtos</h2>
+
+  <input class="search" id="search"
+  placeholder="Pesquisar produtos..."
+  oninput="renderProducts()">
+
+  <div class="categories" id="categories">
+    <button class="active" onclick="setCategory('Todos',this)">Todos</button>
+    <button onclick="setCategory('Free Fire',this)">Free Fire</button>
+    <button onclick="setCategory('Roblox',this)">Roblox</button>
+    <button onclick="setCategory('Blood Strike',this)">Blood Strike</button>
+    <button onclick="setCategory('Gift Cards',this)">Gift Cards</button>
+    <button onclick="setCategory('Contas Gaming',this)">Contas Gaming</button>
+    <button onclick="setCategory('PlayStation',this)">PlayStation</button>
+  </div>
+
+  <div class="products" id="products">
+    <div class="empty">A carregar produtos...</div>
+  </div>
+</main>
+
+<footer>
+  DROP SHOP © 2026 — Todos os direitos reservados.
+</footer>
+
+<div class="modal" id="loginModal">
+ <div class="modal-box">
+  <h2>Minha conta</h2>
+  <input id="email" type="email" placeholder="O teu email">
+  <input id="password" type="password" placeholder="A tua palavra-passe">
+  <button onclick="signIn()">Entrar</button>
+  <button onclick="signUp()">Criar conta</button>
+  <button class="close" onclick="closeLogin()">Fechar</button>
+  <p class="status" id="authStatus"></p>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+// CONFIGURAÇÃO DO SUPABASE
+const SUPABASE_URL = "https://otrhcivvbqvqalovxqbg.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_27_ZE8n43pfKIYWRNkceOQ_0-TSz2ia";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let allProducts = [];
+let selectedCategory = "Todos";
+
+// CARREGAMENTO DE DIAGNÓSTICO
+async function loadProducts(){
+  const container = document.getElementById("products");
+
+  container.innerHTML = '<div class="empty">A carregar...</div>';
+
+  const {data,error} = await db
+    .from("products")
+    .select("*");
+
+  if(error){
+    container.innerHTML =
+      '<div class="empty">Erro ao carregar: ' +
+      escapeHTML(error.message) + '</div>';
+
+    console.error("Erro Supabase:",error);
+    return;
+  }
+
+  console.log("Produtos encontrados:",data);
+
+  allProducts = data || [];
+  renderProducts();
+}
+
+function renderProducts(){
+  const container = document.getElementById("products");
+  const search = document.getElementById("search").value.toLowerCase();
+
+  const filtered = allProducts.filter(p=>{
+    const matchesCategory =
+      selectedCategory === "Todos" ||
+      (p.category || "").toLowerCase() === selectedCategory.toLowerCase();
+
+    const matchesSearch =
+      (p.name || "").toLowerCase().includes(search) ||
+      (p.category || "").toLowerCase().includes(search);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  if(!filtered.length){
+    container.innerHTML =
+      '<div class="empty">Nenhum produto encontrado.</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(p=>{
+    const media = p.video_url
+      ? `<video src="${safeUrl(p.video_url)}" controls preload="none"></video>`
+      : p.image_url
+        ? `<img src="${safeUrl(p.image_url)}" loading="lazy" alt="">`
+        : `<div class="empty">DROP SHOP</div>`;
+
+    const price = Number(p.price) > 0
+      ? Number(p.price).toLocaleString("pt-PT") + " Kz"
+      : "Preço a consultar";
+
+    return `
+      <article class="product">
+        ${media}
+        <div class="product-info">
+          <h3>${escapeHTML(p.name)}</h3>
+          <p>${escapeHTML(p.category)}</p>
+          <p>${escapeHTML(p.description || "")}</p>
+          <div class="price">${price}</div>
+          <button onclick="contactProduct('${escapeJS(p.name)}')">
+            Consultar produto
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function setCategory(category,button){
+  selectedCategory = category;
+
+  document.querySelectorAll(".categories button")
+    .forEach(b=>b.classList.remove("active"));
+
+  button.classList.add("active");
+  renderProducts();
+}
+
+function safeUrl(url){
+  try{
+    const parsed = new URL(url);
+
+    return ["https:","http:"].includes(parsed.protocol)
+      ? escapeHTML(url) : "";
+  }catch{return "";}
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function escapeJS(value){
+  return String(value ?? "").replace(/\\/g,"\\\\")
+    .replace(/'/g,"\\'")
+    .replace(/[\r\n]/g," ");
+}
+
+function contactProduct(name){
+  const message = "Olá! Tenho interesse no produto: " + name;
+  const url = "https://wa.me/?text=" + encodeURIComponent(message);
+  window.open(url,"_blank");
+}
+
+function openLogin(){
+  document.getElementById("loginModal").style.display="flex";
+}
+
+function closeLogin(){
+  document.getElementById("loginModal").style.display="none";
+}
+
+async function signUp(){
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const status = document.getElementById("authStatus");
+
+  const {error} = await db.auth.signUp({email,password});
+
+  status.textContent = error ? error.message :
+    "Conta criada! Verifica o teu email, se for solicitado.";
+}
+
+async function signIn(){
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const status = document.getElementById("authStatus");
+
+  const {error} = await db.auth.signInWithPassword({
+    email,password
+  });
+
+  status.textContent = error ? error.message : "Sessão iniciada!";
+}
+
+loadProducts();
+</script>
+
+</body>
+</html>
